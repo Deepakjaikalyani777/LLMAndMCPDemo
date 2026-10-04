@@ -1,0 +1,5 @@
+# Copy to local.properties (Android Studio creates sdk.dir for you) and add your key.
+sdk.dir=/Users/you/Library/Android/sdk
+ANTHROPIC_API_KEY=sk-ant-...
+# 10.0.2.2 is "your laptop" as seen from the Android emulator.
+MCP_SERVER_URL=http://10.0.2.2:8080/mcp
