@@ -7,24 +7,24 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-// Secrets/config come from local.properties (never committed). See local.properties.example.
+// Config comes from local.properties (never committed). The API key in there is read by the BACKEND only.
 val localProps = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
 android {
-    namespace = "com.example.medibook"
+    namespace = "com.example.foodflow"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.medibook"
+        applicationId = "com.example.foodflow"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
-        buildConfigField("String", "ANTHROPIC_API_KEY", "\"${localProps.getProperty("ANTHROPIC_API_KEY", "")}\"")
-        buildConfigField("String", "MCP_SERVER_URL", "\"${localProps.getProperty("MCP_SERVER_URL", "http://10.0.2.2:8080/mcp")}\"")
+        // Blank = try the emulator address, then localhost (see net/BackendClient.kt).
+        buildConfigField("String", "BACKEND_URL", "\"${localProps.getProperty("BACKEND_URL", "")}\"")
     }
 
     buildFeatures {
@@ -45,12 +45,9 @@ android {
 kotlin { jvmToolchain(17) }
 
 dependencies {
-    // --- the LLM: official Anthropic SDK (Java, works from Kotlin) ---
-    implementation("com.anthropic:anthropic-java:2.34.0")
-
-    // --- the MCP client: plain HTTP + JSON-RPC, written by hand in mcp/McpClient.kt ---
+    // The app only knows its own backend. No LLM SDK, no MCP client, no API key in here.
+    implementation(project(":shared"))
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 
     // --- UI ---
@@ -61,7 +58,6 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.1")
-    testImplementation("junit:junit:4.13.2")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.compose.ui:ui-tooling-preview")

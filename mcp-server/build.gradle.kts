@@ -14,7 +14,7 @@ dependencies {
 }
 
 application {
-    mainClass.set("com.example.medibook.server.MainKt")
+    mainClass.set("com.example.foodflow.mcpserver.MainKt")
 }
 
 tasks.test { useJUnitPlatform() }

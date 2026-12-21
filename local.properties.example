@@ -1,5 +1,10 @@
-# Copy to local.properties (Android Studio creates sdk.dir for you) and add your key.
+# Copy to local.properties (Android Studio creates sdk.dir for you).
 sdk.dir=/Users/you/Library/Android/sdk
+
+# Read by the BACKEND only. It is never compiled into the Android app.
+# Leave it out to run with the built-in simulated LLM.
 ANTHROPIC_API_KEY=sk-ant-...
-# 10.0.2.2 is "your laptop" as seen from the Android emulator.
-MCP_SERVER_URL=http://10.0.2.2:8080/mcp
+
+# Optional. By default the app tries http://10.0.2.2:8090 (emulator) and then
+# http://localhost:8090 (real phone over USB, after: adb reverse tcp:8090 tcp:8090).
+# BACKEND_URL=http://10.0.2.2:8090
