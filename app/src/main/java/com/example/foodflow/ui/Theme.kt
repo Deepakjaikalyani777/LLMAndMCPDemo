@@ -32,7 +32,7 @@ val Actor.label: String
     get() = when (this) {
         Actor.PHONE -> "App"
         Actor.BACKEND -> "Backend"
-        Actor.LLM -> "LLM"
+        Actor.LLM -> "LM"
         Actor.MCP -> "MCP server"
     }
 
